@@ -29,3 +29,6 @@ salary_by_district <- salary_by_district |>
 atlantic_town_master <- atlantic_towns |>
   left_join(town_district_lookup, by = "town") |>
   left_join(salary_by_district, by = "high_school_district")
+
+# Save cleaned data to app as an RDS to preserve geometry column
+write_rds(atlantic_town_master, "app/data/atlantic_town_master.rds")

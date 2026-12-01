@@ -87,3 +87,6 @@ town_district_lookup <- read_excel("data/town_district_lookup.xlsx")
 
 # Data source 4: High school teacher salaries by school district for 2023-2024 school year
 salary_by_district <- read_excel("data/atl_district_salaries.xlsx")
+
+# Save cleaned data to app
+write_csv(salary_by_district, "app/data/salary_by_district.csv")

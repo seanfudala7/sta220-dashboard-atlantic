@@ -4,6 +4,7 @@
 library(shiny)
 library(tidyverse)
 library(readxl)
+library(sf)
 
 
 # The Data ---------------------------------------------------------------------------------------
@@ -11,7 +12,9 @@ library(readxl)
 # Save your cleaned data in app/data/, then delete the # below.
 # Yes, you will have cleaned data in two places in your repo.
 
-budget_per_student <- read_csv('data/budget_per_student.csv')
+budget_per_student <- read_csv("data/budget_per_student.csv")
+
+atlantic_town_master <- read_rds("data/atlantic_town_master.rds")
 
 # Benchmark avg. per student in Atlantic County
 benchmark_bps <- mean(budget_per_student$per_student_total)
@@ -38,7 +41,8 @@ selectInput(inputId = "salarystep", label = "Pick one:", choices = c("ba_step1",
   p("Map of Atlantic County town boundaries. Shaded by salaries of corresponding high school school district. Buena Regional and Mainland Regional School Districts do not have published salaries for 2023-2024 school year. Greater Egg Harbor Regional High School District uses 2024-2025 data."),
   
   h3("What this dashboard cannot tell you"),
-  p("This dashboard only uses four cases for salary: bachelor's degree after 1 and 15 years, and master's degree after 1 and 15 years. It does not have the full salary increase between years 1 and 15, and also does not include information on doctorate degrees. It does not include other factors that may affect salary, such as additional certifications or union negotiations.")
+  p("This dashboard only uses four cases for salary: bachelor's degree after 1 and 15 years, and master's degree after 1 and 15 years. It does not have the full salary increase between years 1 and 15, and also does not include information on doctorate degrees. It does not include other factors that may affect salary, such as additional certifications or union negotiations.
+    Another important factor may be daily commute, which would be measured by distance to the school.")
   
 )
 
@@ -49,7 +53,7 @@ server <- function(input, output) {
   
   output$fig_1 <- renderPlot({
     
-    ggplot(budget_per_student_clean, aes(x = per_student_total, y = fct_reorder(district, per_student_total))) + 
+    ggplot(budget_per_student, aes(x = per_student_total, y = fct_reorder(district, per_student_total))) + 
       geom_col(aes(fill = district  == input$district)) + 
       geom_vline(xintercept = benchmark_bps, linetype = "dashed") +
       labs(title = "Budget per student by Atlantic County school district",
@@ -65,7 +69,7 @@ server <- function(input, output) {
     
     ggplot(atlantic_town_master) +
       geom_sf(aes(fill = .data[[input$salarystep]]), colour = "white") + 
-      scale_fill_gradient(low = "white", high = "green", limits = c(50000,NA)) +
+      scale_fill_gradient(low = "white", high = "green", limits = c(NA,NA)) +
       labs(title = "Starting salary for instructional staff by high school",
            subtitle = "Each shape is a school district in Atlantic County, NJ",
            caption = "Source: Teachers' Education Association agreements across districts, 2023-2024"
