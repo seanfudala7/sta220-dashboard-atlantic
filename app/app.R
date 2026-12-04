@@ -34,7 +34,7 @@ selectInput(inputId = "district", label = "Pick one:", choices = c("Atlantic Cit
   plotOutput(outputId = "fig_1"),
   p("Bar chart displaying budget per student for every school district in Atlantic County. From the NJ Department of Education, 2024. Benchmark of $33407.24 is the average budget per student for all New Jersey school districts."),
   
-selectInput(inputId = "salarystep", label = "Pick one:", choices = c("ba_step1", "ba15_step1", "ma_step1", "ma15_step1", "pct_change_ba_ma")),
+selectInput(inputId = "salarystep", label = "Pick one:", choices = c("ba_step1", "ba15_step1", "ma_step1", "ma15_step1", "pct_change_ba_ma", "pct_change_bamax_ba1")),
   
   h3("Figure 2. Starting salary by school district"),
   plotOutput(outputId = "fig_2"),
@@ -69,6 +69,7 @@ server <- function(input, output) {
     
     ggplot(atlantic_town_master) +
       geom_sf(aes(fill = .data[[input$salarystep]]), colour = "white") + 
+      geom_sf_text(aes(label = high_school_district), size = 1.75) +
       scale_fill_gradient(low = "white", high = "green", limits = c(NA,NA)) +
       labs(title = "Starting salary for instructional staff by high school",
            subtitle = "Each shape is a school district in Atlantic County, NJ",

@@ -18,7 +18,8 @@ salary_by_district <- salary_by_district |>
 
 # Add percent change column
 salary_by_district <- salary_by_district |>
-  mutate(pct_change_ba_ma = ((ma_step1 - ba_step1) / ba_step1) * 100) 
+  mutate(pct_change_ba_ma = ((ma_step1 - ba_step1) / ba_step1) * 100) |>
+  mutate(pct_change_bamax_ba1 = ((ba_maxstep - ba_step1) / ba_step1) * 100)
 
 # Prepare for merge
 

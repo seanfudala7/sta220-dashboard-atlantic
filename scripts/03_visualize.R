@@ -33,10 +33,11 @@ ggsave("output/fig01_bps_bar.png", fig_01, width = 6.75, height = 4.85)
 nj_towns <- read_sf("data/boundaries/nj_towns.gpkg")
 
 fig_02 <- ggplot(atlantic_town_master) +
-  geom_sf(aes(fill = ba_step1), colour = "white") + 
+  geom_sf(aes(fill = ba_step1), colour = "white") +
+  geom_sf_text(aes(label = high_school_district), size = 1.75) +
   scale_fill_gradient(low = "white", high = "green", limits = c(50000,NA)) +
-  labs(title = "Starting salary for instructional staff by high school",
-     subtitle = "Each shape is a school district in Atlantic County, NJ",
+  labs(title = "Starting salary for instructional staff by high school district",
+     subtitle = "Each shape is a town in Atlantic County, NJ",
      caption = "Source: Teachers' Education Association agreements across districts, 2023-2024"
   ) +
   theme_void()
