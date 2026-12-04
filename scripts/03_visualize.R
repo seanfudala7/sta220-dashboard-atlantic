@@ -7,6 +7,8 @@
 ###########################################################################
 
 library(tidyverse)
+library(sf)   
+library(tigris)
 
 # Visual 1: Bar chart of budget_per_student 
 
@@ -23,9 +25,6 @@ print(fig_01)
 ggsave("output/fig01_bps_bar.png", fig_01, width = 6.75, height = 4.85)
   
 # Visual 2: Atlantic County map
-
-library(sf)       # maps: a data table with a shape column
-library(tigris)
 
 # Load the Data ----------------------------------------------------------------------------------
 
