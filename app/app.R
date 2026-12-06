@@ -34,15 +34,16 @@ selectInput(inputId = "district", label = "Pick one:", choices = c("Atlantic Cit
   plotOutput(outputId = "fig_1"),
   p("Bar chart displaying budget per student for every school district in Atlantic County. From the NJ Department of Education, 2024. Benchmark of $33407.24 is the average budget per student for all New Jersey school districts."),
   
-selectInput(inputId = "salarystep", label = "Pick one:", choices = c("ba_step1", "ba15_step1", "ma_step1", "ma15_step1", "pct_change_ba_ma", "pct_change_bamax_ba1")),
+selectInput(inputId = "salarystep", label = "Pick one:", choices = c("ba_step1", "ba15_step1", "ma_step1", "pct_change_ba_ma", "pct_change_bamax_ba1")),
   
   h3("Figure 2. Starting salary by school district"),
   plotOutput(outputId = "fig_2"),
   p("Map of Atlantic County town boundaries. Shaded by salaries of corresponding high school school district. Buena Regional and Mainland Regional School Districts do not have published salaries for 2023-2024 school year. Greater Egg Harbor Regional High School District uses 2024-2025 data."),
   
   h3("What this dashboard cannot tell you"),
-  p("This dashboard only uses four cases for salary: bachelor's degree after 1 and 15 years, and master's degree after 1 and 15 years. It does not have the full salary increase between years 1 and 15, and also does not include information on doctorate degrees. It does not include other factors that may affect salary, such as additional certifications or union negotiations.
-    Another important factor may be daily commute, which would be measured by distance to the school.")
+  p("This dashboard only uses three cases for salary: bachelor's degree at Step 1, bachelor's degree at the maximum step, and master's degree after step 1. It does not have the full salary progression for each step, and also does not include information on doctorate degrees. It also does not include other factors that may affect salary, such as additional certifications or extracurricular stipends (like coaching).
+    Another important component of the salary progression is . Generally, it takes one year to get from one step to the next, however this is not guaranteed, and later steps in the progression may take longer than a year. 
+    One final important factor may be daily commute, which would be measured by distance from where they are residing. ")
   
 )
 

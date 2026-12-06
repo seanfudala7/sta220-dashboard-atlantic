@@ -43,6 +43,10 @@ summary(budget_per_student_clean$per_student_total)
 # Benchmark avg. per student in Atlantic County
 benchmark_bps <- mean(budget_per_student_clean$per_student_total)
 
+# Filter to only districts with a high school in them
+budget_per_student_clean <- budget_per_student_clean |>
+  filter(district %in% c("Atlantic City", "Buena Regional", "Egg Harbor Twp", "Greater Egg Harbor Reg", "Hammonton Town", "Mainland Regional", "Pleasantville City"))
+
 # Save cleaned data to app
 write_csv(budget_per_student_clean, "app/data/budget_per_student.csv")
 
