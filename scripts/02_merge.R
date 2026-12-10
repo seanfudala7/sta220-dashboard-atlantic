@@ -16,10 +16,15 @@ nj_districts <- nj_districts |>
 salary_by_district <- salary_by_district |>
   rename(high_school_district = "high_school") 
 
-# Add percent change column
+# Add percent change column, rename
 salary_by_district <- salary_by_district |>
   mutate(pct_change_ba_ma = ((ma_step1 - ba_step1) / ba_step1) * 100) |>
-  mutate(pct_change_bamax_ba1 = ((ba_maxstep - ba_step1) / ba_step1) * 100)
+  mutate(pct_change_bamax_ba1 = ((ba_maxstep - ba_step1) / ba_step1) * 100) |>
+  rename(`BA Step 1` = ba_step1) |>
+  rename(`BA Max Step` = ba_maxstep) |>
+  rename(`MA Step 1` = ma_step1) |>
+  rename(`MA salary bonus` = pct_change_ba_ma) |>
+  rename(`BA progression` = pct_change_bamax_ba1)
 
 # Prepare for merge
 

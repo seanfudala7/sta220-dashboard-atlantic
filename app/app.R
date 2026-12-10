@@ -40,15 +40,15 @@ selectInput(inputId = "district", label = "Pick one:", choices = c("Atlantic Cit
   plotOutput(outputId = "fig_1"),
   p("Bar chart displaying budget per student for every school district in Atlantic County. From the NJ Department of Education, 2024. Benchmark of $33407.24 is the average budget per student for all New Jersey school districts."),
   
-selectInput(inputId = "salarystep", label = "Pick one:", choices = c("ba_step1", "ba15_step1", "ma_step1", "pct_change_ba_ma", "pct_change_bamax_ba1")),
+selectInput(inputId = "salarystep", label = "Pick one:", choices = c("BA Step 1", "BA Max Step", "MA Step 1", "BA progression", "MA salary bonus")),
   
-  h3("Figure 2. Starting salary by school district", style = "font-weight: bold"),
+  h3("Figure 2. Salary statistics by school district", style = "font-weight: bold"),
   plotOutput(outputId = "fig_2"),
   p("Map of Atlantic County town boundaries. Shaded by salaries of corresponding high school school district. Buena Regional and Mainland Regional School Districts do not have published salaries for 2023-2024 school year. Greater Egg Harbor Regional High School District uses 2024-2025 data."),
   
   h3("What this dashboard cannot tell you", style = "font-weight: bold"),
   p("This dashboard only uses three cases for salary: bachelor's degree at Step 1, bachelor's degree at the maximum step, and master's degree after step 1. It does not have the full salary progression for each step, and also does not include information on doctorate degrees. It also does not include other factors that may affect salary, such as additional certifications or extracurricular stipends (like coaching).
-    Another important component of the salary progression is . Generally, it takes one year to get from one step to the next, however this is not guaranteed, and later steps in the progression may take longer than a year. 
+    Another important component of the salary progression is time required to progress one step. Generally, it takes one year to get from one step to the next, however this is not guaranteed, and later steps in the progression may take longer than a year. 
     One final important factor may be daily commute, which would be measured by distance from where they are residing. ")
   
 )
@@ -79,7 +79,7 @@ server <- function(input, output) {
       geom_sf(aes(fill = .data[[input$salarystep]]), colour = "white") + 
       geom_sf_text(aes(label = high_school_district), size = 2) +
       scale_fill_gradient(low = "white", high = "green", limits = c(NA,NA)) +
-      labs(title = "Starting salary for instructional staff by high school",
+      labs(title = paste(input$salarystep, "for instructional staff by high school"),
            subtitle = "Each shape is a school district in Atlantic County, NJ",
            caption = "Source: Teachers' Education Association agreements across districts, 2023-2025"
       ) +
