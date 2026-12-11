@@ -42,3 +42,8 @@ Source 4: Handwritten table of salary progressions as per Teacher's Education As
 # Visualizations
 
 Graphics packages used to create the Atlantic County map visualization in part borrowed from STA 220's script 3.1/data/boundaries
+
+# Dashboard
+
+This dashboard was made using R Shiny. It is hosted on shinyapps.io and can be accessed at the following link:
+          Out: https://seanfudala7.shinyapps.io/dashboard-atlantic/
