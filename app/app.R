@@ -41,11 +41,12 @@ selectInput(inputId = "district", label = "Pick one:", choices = c("Atlantic Cit
   plotOutput(outputId = "fig_1"),
   p("Bar chart displaying budget per student for every school district in Atlantic County. From the NJ Department of Education, 2024. Benchmark of $33407.24 is the average budget per student for all New Jersey school districts."),
   
-selectInput(inputId = "salarystep", label = "Pick one:", choices = c("BA Step 1", "BA Max Step", "MA Step 1", "BA progression", "MA salary bonus")),
+selectInput(inputId = "salarystep", label = "Pick one:", choices = c("Bachelor's Step 1", "Bachelor's Max Step", "Master's Step 1", "Bachelor's progression", "Master's salary bonus")),
   
   h3("Figure 2. Salary statistics by school district", style = "font-weight: bold"),
+  h6("Choose which salary statistic to display on the map. Bachelor's Step 1 is the starting salary for a teacher with a bachelor's degree. Bachelor's Max Step is the maximum salary for a teacher with a bachelor's degree. Master's Step 1 is the starting salary for a teacher with a master's degree. Bachelor's progression measures the net change in salary if a teacher completes the full progression. Master's salary bonus measures the reward given for holding a master's."),
   plotOutput(outputId = "fig_2"),
-  p("Map of Atlantic County town boundaries. Shaded by salaries of corresponding high school school district. Buena Regional and Mainland Regional School Districts do not have published salaries for 2023-2024 school year. Greater Egg Harbor Regional High School District uses 2024-2025 data."),
+  p("Map of Atlantic County town boundaries. Shaded by salary amount of corresponding high school school district. Buena Regional and Mainland Regional School Districts do not have published salaries for 2023-2024 school year. Greater Egg Harbor Regional High School District uses 2024-2025 data."),
   
   h3("What this dashboard cannot tell you", style = "font-weight: bold"),
   p("This dashboard only uses three cases for salary: bachelor's degree at Step 1, bachelor's degree at the maximum step, and master's degree after step 1. It does not have the full salary progression for each step, and also does not include information on doctorate degrees. It also does not include other factors that may affect salary, such as additional certifications or extracurricular stipends (like coaching).
