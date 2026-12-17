@@ -74,7 +74,7 @@ Run each script from 01-03 to recreate the data frame and visualizations. Then, 
 
 - /app: code for RShiny app
 
-  -  Cleaned data sources found inside /data
+  - Cleaned data sources found inside /data
 
 - /data: contains all data sources
 
@@ -88,4 +88,4 @@ This dashboard was made using R Shiny. It is hosted on shinyapps.io and can be a
 
 # Author
 
-Sean Fudala, student at The College of New Jersey. Made for the final project for STA 220. Last updated December 14th, 2025.
+Sean Fudala, student at The College of New Jersey. Made for the final project for STA 220. Last updated December 17th, 2025.
